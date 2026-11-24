@@ -5,12 +5,12 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.logging.LogUtils;
 import com.pekar.enchantonce.utils.GameRulesAccessor;
 import com.pekar.enchantonce.utils.Weather;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.level.gamerules.GameRules;
 import org.slf4j.Logger;
 
@@ -29,7 +29,7 @@ public class DayLockCommand
         }
 
         dispatcher.register(Commands.literal(commandName)
-                .requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                 // no-arg: lock day and clear weather
                 .executes(ctx -> handleDayLock(ctx, Param.DEFAULT))
                 // 'cancel' literal -> re-enable advance_time/advance_weather

@@ -1,14 +1,14 @@
 package com.pekar.enchantonce.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.logging.LogUtils;
 import com.pekar.enchantonce.utils.Utils;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
@@ -27,11 +27,11 @@ public class RepairArmorCommand
         }
 
         dispatcher.register(Commands.literal(commandName)
-                .requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                 // no-arg: full repair
                 .executes(ctx -> handleRepairArmorCommand(ctx, -1))
-                .then(Commands.argument("amount", IntegerArgumentType.integer(0))
-                        .executes(ctx -> handleRepairArmorCommand(ctx, IntegerArgumentType.getInteger(ctx, "amount"))))
+                .then(Commands.argument("amount", IntegerArgument.integer(0))
+                        .executes(ctx -> handleRepairArmorCommand(ctx, IntegerArgument.getInteger(ctx, "amount"))))
                 .then(Commands.literal("half")
                         .executes(ctx -> handleRepairArmorCommand(ctx, -2)))
         );

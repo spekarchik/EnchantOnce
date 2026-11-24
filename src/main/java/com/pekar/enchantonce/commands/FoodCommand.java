@@ -1,13 +1,13 @@
 package com.pekar.enchantonce.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.logging.LogUtils;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.entity.player.Player;
 import org.slf4j.Logger;
 
@@ -25,12 +25,12 @@ public class FoodCommand
         }
 
         dispatcher.register(Commands.literal(commandName)
-                .requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                 // no-arg: set to max food
                 .executes(ctx -> handleFoodCommand(ctx, Integer.MIN_VALUE))
                 // optional integer argument: desired food value (will be clamped)
-                .then(Commands.argument("amount", IntegerArgumentType.integer(0))
-                        .executes(ctx -> handleFoodCommand(ctx, IntegerArgumentType.getInteger(ctx, "amount"))))
+                .then(Commands.argument("amount", IntegerArgument.integer(0))
+                        .executes(ctx -> handleFoodCommand(ctx, IntegerArgument.getInteger(ctx, "amount"))))
                 // literal 'half' -> set to half of max
                 .then(Commands.literal("half")
                         .executes(ctx -> handleFoodCommand(ctx, -2)))
