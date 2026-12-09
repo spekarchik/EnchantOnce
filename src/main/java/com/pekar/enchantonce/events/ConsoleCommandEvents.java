@@ -3,7 +3,7 @@ package com.pekar.enchantonce.events;
 import com.mojang.logging.LogUtils;
 import com.pekar.enchantonce.commands.*;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import org.slf4j.Logger;
 
 public class ConsoleCommandEvents implements IEventHandler
@@ -11,13 +11,11 @@ public class ConsoleCommandEvents implements IEventHandler
     private static final Logger LOGGER = LogUtils.getLogger();
 
     @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event)
+    public void onRegisterCommands(RegisterCommandsEvent event)
     {
         try
         {
-            var server = event.getServer();
-            var commands = server.getCommands();
-            var dispatcher = commands.getDispatcher();
+            var dispatcher = event.getDispatcher();
 
             // Delegate registration to per-command classes
             DamageMainHandCommand.register(dispatcher);
