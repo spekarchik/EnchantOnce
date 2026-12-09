@@ -1,5 +1,10 @@
 ## 📦 Version 2.7.1
 
+- Now supports Minecraft 26.4
+
+
+## 📦 Version 2.7.1
+
 ### ⚙️ Updated
 - Updated config registration for compatibility with **NeoForge 26.3.0.37-beta**.
 - Requires NeoForge **26.3.0.37-beta or newer**.
