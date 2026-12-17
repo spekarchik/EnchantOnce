@@ -148,6 +148,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          cache: 'gradle'
 
       - name: Set up Java 21
         if: env.PUBLISH == 'true' && env.TARGET == '1.21'
@@ -155,6 +156,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: 'gradle'
 
       - name: Set up Java 25
         if: env.PUBLISH == 'true' && env.TARGET == '26'
@@ -162,6 +164,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
+          cache: 'gradle'
 
       - name: Grant execute permission for gradlew
         if: env.PUBLISH == 'true'
