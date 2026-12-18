@@ -1,6 +1,6 @@
 ## 📦 Version 2.7.1
 
-- Now supports Minecraft 26.4
+- Now supports Minecraft 26.4.1
 
 
 ## 📦 Version 2.7.1
